@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — She'sCLOTHED.NG</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .checkout-page { padding: calc(var(--nav-h) + 3rem) clamp(1.5rem,5vw,4rem) 5rem; max-width: 1000px; margin: 0 auto; }
+    .checkout-layout { display: grid; grid-template-columns: 1fr 360px; gap: 3rem; margin-top: 2rem; }
+    .checkout-form h2 { color: var(--deep-brown); font-size: 1.5rem; margin: 2rem 0 1.2rem; }
+    .checkout-form h2:first-child { margin-top: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .form-field input, .form-field select { padding: 12px 14px; border: 1px solid var(--border); background: white; font-family: var(--font-body); font-size: 14px; color: var(--charcoal); border-radius: var(--radius); transition: border-color 0.2s; }
+    .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--terracotta); }
+    .card-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
+    .payment-logos { display: flex; gap: 10px; margin-bottom: 1.2rem; }
+    .pay-logo { background: white; border: 1px solid var(--border); padding: 6px 14px; border-radius: var(--radius); font-size: 11px; font-weight: 600; color: var(--muted); }
+    .order-panel { background: var(--warm-white); border: 1px solid var(--border-soft); padding: 1.8rem; border-radius: var(--radius-lg); position: sticky; top: calc(var(--nav-h) + 1rem); height: fit-content; }
+    .order-panel h3 { color: var(--deep-brown); margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-soft); font-size: 1.1rem; }
+    .order-item { display: flex; justify-content: space-between; gap: 1rem; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--border-soft); }
+    .order-item-name { color: var(--charcoal); font-weight: 500; }
+    .order-item-price { color: var(--gold); font-family: var(--font-mono); white-space: nowrap; }
+    .order-total { display: flex; justify-content: space-between; margin-top: 12px; font-weight: 600; font-size: 1rem; color: var(--deep-brown); }
+    .security-note { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 1.2rem; padding: 10px 12px; background: var(--blush); border-radius: var(--radius); }
+    /* Success modal */
+    .success-overlay { display: none; position: fixed; inset: 0; background: rgba(59,34,25,0.5); z-index: 1000; align-items: center; justify-content: center; }
+    .success-overlay.show { display: flex; }
+    .success-modal { background: var(--cream); max-width: 440px; width: 90%; padding: 3rem 2.5rem; border-radius: var(--radius-lg); text-align: center; }
+    .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-modal h2 { color: var(--deep-brown); margin-bottom: 0.8rem; }
+    .success-modal p { color: var(--muted); margin-bottom: 2rem; }
+    @media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } .card-row { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav scrolled">
+  <a href="index.html" class="nav-logo">She's<span>CLOTHED</span>.NG</a>
+  <ul class="nav-links"><li><a href="catalog.html">Shop</a></li></ul>
+  <div class="nav-actions">
+    <button onclick="window.location.href='cart.html'">← Back to Bag</button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="checkout-page">
+  <span class="section-label">Secure Checkout</span>
+  <h1 style="color:var(--deep-brown);font-size:clamp(1.8rem,3vw,2.5rem)">Complete Your Order</h1>
+
+  <div class="checkout-layout">
+    <form class="checkout-form" onsubmit="placeOrder(event)">
+      <h2>Delivery Information</h2>
+      <div class="form-row">
+        <div class="form-field"><label>First Name</label><input type="text" placeholder="Adaeze" required></div>
+        <div class="form-field"><label>Last Name</label><input type="text" placeholder="Chukwu" required></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="you@email.com" required></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+234 XXX XXX XXXX" required></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field"><label>Delivery Address</label><input type="text" placeholder="Street address, apartment, etc." required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>City</label><input type="text" placeholder="Lagos" required></div>
+        <div class="form-field"><label>State</label>
+          <select required>
+            <option value="">Select State</option>
+            <option>Lagos</option><option>Abuja (FCT)</option><option>Rivers</option>
+            <option>Kano</option><option>Oyo</option><option>Enugu</option>
+            <option>Delta</option><option>Anambra</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>Payment Details</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1.2rem;">Your payment is secured with 256-bit SSL encryption.</p>
+      <div class="payment-logos">
+        <div class="pay-logo">VISA</div>
+        <div class="pay-logo" style="font-style:italic;">Mastercard</div>
+        <div class="pay-logo">Paystack</div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-field"><label>Cardholder Name</label><input type="text" placeholder="Name on card" required></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field"><label>Card Number</label><input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required></div>
+      </div>
+      <div class="card-row">
+        <div class="form-field"><label>Expiry Date</label><input type="text" placeholder="MM / YY" maxlength="7" id="card-expiry" required></div>
+        <div class="form-field"><label>CVV</label><input type="text" placeholder="000" maxlength="4" required></div>
+        <div></div>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);margin:1rem 0 1.5rem;">
+        ⚠️ This is a prototype. Connect Paystack or Flutterwave to enable real payments. See <code>references/payment-integrations.md</code>.
+      </p>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px;">Place Order — ₦<span id="checkout-total">0</span></button>
+    </form>
+
+    <!-- Order Summary Panel -->
+    <aside class="order-panel">
+      <h3>Your Order</h3>
+      <div id="checkout-items"></div>
+      <div class="order-total"><span>Total</span><span>₦<span id="panel-total">0</span></span></div>
+      <div class="security-note">🔒 Payments are encrypted and secure</div>
+    </aside>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-modal">
+    <div class="success-icon">✦</div>
+    <h2>Order Received!</h2>
+    <p>Thank you for shopping with She'sCLOTHED.NG. You'll receive a confirmation via WhatsApp and email shortly.</p>
+    <a href="index.html" class="btn btn-primary" style="display:inline-flex;justify-content:center;">Back to Home</a>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script>
+// Populate order summary
+const cart = getCart();
+const total = getCartTotal();
+const shipping = total > 50000 ? 0 : 3500;
+const grandTotal = total + shipping;
+
+const itemsEl = document.getElementById('checkout-items');
+cart.forEach(item => {
+  itemsEl.innerHTML += `<div class="order-item"><span class="order-item-name">${item.name} <small style="color:var(--muted);font-weight:300;">× ${item.qty}</small></span><span class="order-item-price">₦${(item.price*item.qty).toLocaleString()}</span></div>`;
+});
+itemsEl.innerHTML += `<div class="order-item" style="border:none;"><span style="color:var(--muted);font-size:12px;">Delivery</span><span class="order-item-price" style="font-size:12px;">${shipping===0?'Free':'₦'+shipping.toLocaleString()}</span></div>`;
+document.getElementById('panel-total').textContent = grandTotal.toLocaleString();
+document.getElementById('checkout-total').textContent = grandTotal.toLocaleString();
+
+// Card number mask
+document.getElementById('card-number').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g,'').substring(0,16);
+  e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+});
+document.getElementById('card-expiry').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 3) v = v.substring(0,2) + ' / ' + v.substring(2);
+  e.target.value = v;
+});
+
+function placeOrder(e) {
+  e.preventDefault();
+  // Clear cart on successful order
+  saveCart([]);
+  document.getElementById('success-overlay').classList.add('show');
+}
+</script>
+</body>
+</html>

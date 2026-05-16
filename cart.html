@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Bag — She'sCLOTHED.NG</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .cart-page { padding: calc(var(--nav-h) + 3rem) clamp(1.5rem,5vw,4rem) 5rem; max-width: 1100px; margin: 0 auto; }
+    .cart-page h1 { color: var(--deep-brown); margin-bottom: 0.5rem; }
+    .cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; margin-top: 2.5rem; }
+    .cart-item { display: grid; grid-template-columns: 90px 1fr; gap: 1.2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border-soft); align-items: start; }
+    .cart-item-img { aspect-ratio: 3/4; background: var(--blush); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); text-align: center; padding: 4px; }
+    .cart-item-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--deep-brown); margin-bottom: 3px; }
+    .cart-item-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .cart-item-meta span { margin-right: 12px; }
+    .qty-control { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 30px; height: 30px; border: 1px solid var(--border); background: white; cursor: pointer; font-size: 16px; border-radius: var(--radius); transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
+    .qty-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .qty-val { font-family: var(--font-mono); font-size: 14px; min-width: 20px; text-align: center; }
+    .cart-item-price { font-family: var(--font-mono); font-size: 13px; color: var(--gold); margin-top: 8px; }
+    .remove-btn { font-size: 11px; color: var(--muted); background: none; border: none; cursor: pointer; text-decoration: underline; margin-top: 6px; display: block; font-family: var(--font-body); }
+    .remove-btn:hover { color: var(--terracotta); }
+    .order-summary { background: var(--warm-white); border: 1px solid var(--border-soft); padding: 1.8rem; border-radius: var(--radius-lg); position: sticky; top: calc(var(--nav-h) + 1rem); height: fit-content; }
+    .order-summary h3 { font-size: 1.2rem; color: var(--deep-brown); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-soft); }
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 600; padding: 12px 0 0; margin-top: 8px; border-top: 1px solid var(--border); color: var(--deep-brown); }
+    .promo-row { margin: 1.2rem 0; }
+    .promo-input { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .promo-input input { flex:1; padding: 10px 12px; border: none; font-family: var(--font-body); font-size: 13px; background: white; }
+    .promo-input button { padding: 10px 14px; background: var(--deep-brown); color: var(--cream); border: none; cursor: pointer; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-body); }
+    .empty-cart { text-align: center; padding: 4rem 0; }
+    .empty-cart h3 { color: var(--deep-brown); margin-bottom: 1rem; }
+    @media (max-width: 768px) { .cart-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="notif-bar">✦ New collection dropping soon — <a href="new-arrivals.html">Join the waitlist</a> ✦</div>
+
+<nav class="site-nav scrolled">
+  <a href="index.html" class="nav-logo">She's<span>CLOTHED</span>.NG</a>
+  <ul class="nav-links">
+    <li><a href="catalog.html">Shop</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="custom.html">Custom Orders</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button onclick="window.location.href='wishlist.html'">♡ Wishlist</button>
+    <button onclick="window.location.href='cart.html'" style="color:var(--terracotta)">Bag <span class="cart-count">0</span></button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="cart-page">
+  <span class="section-label">Your Selection</span>
+  <h1>Shopping Bag</h1>
+  <div id="cart-content"></div>
+</div>
+
+<footer class="site-footer" style="margin-top:3rem;">
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>She's<span style="color:var(--gold)">CLOTHED</span>.NG</h3><p>Your slay, our priority.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="catalog.html">All Collections</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="delivery.html">Delivery & Returns</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 She'sCLOTHED.NG</span></div>
+</footer>
+
+<a href="https://wa.me/234XXXXXXXXXX" target="_blank" class="wa-float" aria-label="WhatsApp">💬</a>
+
+<script src="js/store.js"></script>
+<script>
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cart-content');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="empty-cart"><h3>Your bag is empty</h3><p>Time to slay — explore the collection.</p><a href="catalog.html" class="btn btn-primary" style="margin-top:1.5rem;">Shop Now</a></div>`;
+    return;
+  }
+  const subtotal = getCartTotal();
+  const shipping = subtotal > 50000 ? 0 : 3500;
+  const total = subtotal + shipping;
+
+  container.innerHTML = `
+  <div class="cart-layout">
+    <div class="cart-items" id="cart-items"></div>
+    <aside class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal (${cart.reduce((s,i)=>s+i.qty,0)} items)</span><span>₦${subtotal.toLocaleString()}</span></div>
+      <div class="summary-row"><span>Delivery</span><span>${shipping === 0 ? 'Free' : '₦' + shipping.toLocaleString()}</span></div>
+      ${shipping > 0 ? `<p style="font-size:11px;color:var(--gold);margin:4px 0 0;">Add ₦${(50000-subtotal).toLocaleString()} more for free delivery</p>` : ''}
+      <div class="promo-row">
+        <div class="promo-input"><input type="text" placeholder="Promo code"><button onclick="showToast('Code applied ✓')">Apply</button></div>
+      </div>
+      <div class="summary-total"><span>Total</span><span>₦${total.toLocaleString()}</span></div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1.5rem;">Proceed to Checkout</a>
+      <a href="https://wa.me/234XXXXXXXXXX?text=${encodeURIComponent('Hi! I\'d like to complete my order via WhatsApp.\n\nCart:\n' + cart.map(i=>`• ${i.name} (Size: ${i.size}) x${i.qty} — ₦${(i.price*i.qty).toLocaleString()}`).join('\n') + `\n\nTotal: ₦${total.toLocaleString()}`)}" target="_blank" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px;font-size:11px;">💬 Complete via WhatsApp</a>
+    </aside>
+  </div>`;
+
+  const itemsEl = document.getElementById('cart-items');
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-img">${item.name}</div>
+      <div>
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-meta"><span>Size: ${item.size}</span></p>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty('${item.id}','${item.size}',-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}','${item.size}',1)">+</button>
+        </div>
+        <p class="cart-item-price">₦${(item.price * item.qty).toLocaleString()}</p>
+        <button class="remove-btn" onclick="removeItem('${item.id}','${item.size}')">Remove</button>
+      </div>`;
+    itemsEl.appendChild(div);
+  });
+}
+
+function changeQty(id, size, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id && i.size === size);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id, size);
+    else saveCart(cart);
+  }
+  renderCart();
+}
+
+function removeItem(id, size) { removeFromCart(id, size); renderCart(); }
+
+renderCart();
+</script>
+</body>
+</html>

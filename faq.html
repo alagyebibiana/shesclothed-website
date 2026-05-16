@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs — She'sCLOTHED.NG</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .info-page { padding: calc(var(--nav-h) + 3rem) clamp(1.5rem,5vw,4rem) 5rem; max-width: 760px; margin: 0 auto; }
+    .info-page h1 { color: var(--deep-brown); margin-bottom: 0.5rem; }
+    .faq-list { margin-top: 2.5rem; }
+    .faq-item { border-bottom: 1px solid var(--border-soft); }
+    .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; cursor: pointer; color: var(--charcoal); font-weight: 500; font-size: 0.98rem; gap: 1rem; }
+    .faq-question:hover { color: var(--terracotta); }
+    .faq-toggle { font-size: 1.4rem; color: var(--gold); flex-shrink: 0; transition: transform 0.3s; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+    .faq-answer.open { max-height: 500px; padding-bottom: 1.2rem; }
+    .faq-answer p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+    .faq-item.active .faq-toggle { transform: rotate(45deg); }
+  </style>
+</head>
+<body>
+
+<div class="notif-bar">✦ New collection dropping soon — <a href="new-arrivals.html">Join the waitlist</a> ✦</div>
+<nav class="site-nav scrolled">
+  <a href="index.html" class="nav-logo">She's<span>CLOTHED</span>.NG</a>
+  <ul class="nav-links"><li><a href="catalog.html">Shop</a></li><li><a href="custom.html">Custom Orders</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-actions"><button onclick="window.location.href='cart.html'">Bag <span class="cart-count">0</span></button><button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div>
+</nav>
+
+<div class="info-page">
+  <span class="section-label">Help Centre</span>
+  <h1>Frequently Asked Questions</h1>
+  <div class="divider" style="margin:1rem 0 0.5rem;"></div>
+  <p>Can't find your answer? <a href="https://wa.me/234XXXXXXXXXX" style="color:var(--terracotta);">WhatsApp us directly</a>.</p>
+
+  <div class="faq-list" id="faq-list"></div>
+</div>
+
+<footer class="site-footer" style="margin-top:2rem;">
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>She's<span style="color:var(--gold)">CLOTHED</span>.NG</h3><p>Your slay, our priority.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="catalog.html">All Collections</a></li><li><a href="custom.html">Custom Orders</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="delivery.html">Delivery & Returns</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 She'sCLOTHED.NG</span></div>
+</footer>
+
+<a href="https://wa.me/234XXXXXXXXXX" target="_blank" class="wa-float" aria-label="WhatsApp">💬</a>
+
+<script src="js/store.js"></script>
+<script>
+const faqs = [
+  { q: 'What sizes do you carry?', a: 'We carry sizes 6 through 20+. We also offer custom sizing — simply WhatsApp us with your measurements and we\'ll create a piece made specifically for your body.' },
+  { q: 'How do I know which size to order?', a: 'Use the Size Advisor on any product page — click "Find My Size" and enter your bust, waist, and hip measurements. If you\'re between sizes or want a perfect fit, we always recommend a custom order.' },
+  { q: 'Can I order a custom-made outfit?', a: 'Absolutely! Custom orders are a core part of what we do. Visit our Custom Orders page or WhatsApp us directly. We\'ll collect your measurements, fabric preferences, and style inspiration, then create your perfect corporate piece.' },
+  { q: 'How do I place an order via WhatsApp?', a: 'Browse the collection, click "Order via WhatsApp" on any product page — this will open a pre-filled WhatsApp message with the product details. Our team will confirm availability, your size, and payment.' },
+  { q: 'What payment methods do you accept?', a: 'We accept bank transfers, Paystack (Visa, Mastercard, Verve), and mobile money. All online payments are secured with 256-bit SSL encryption.' },
+  { q: 'How long does delivery take?', a: 'Standard delivery within Lagos takes 2–4 business days. Nationwide delivery (other states) takes 4–7 business days. Express options are available — ask us via WhatsApp.' },
+  { q: 'Do you deliver nationwide?', a: 'Yes! We deliver to all 36 states in Nigeria. Delivery fees vary by location and will be communicated at checkout or via WhatsApp.' },
+  { q: 'What is your return policy?', a: 'We accept returns within 30 days of delivery for items in their original condition with tags attached. Custom-made orders are non-refundable but we offer alterations. Contact us to initiate a return.' },
+  { q: 'How do I get notified about new collections?', a: 'Sign up for our newsletter on the homepage, or follow us on Instagram @shesclothed.ng. You can also WhatsApp us to be added to our VIP drop notification list.' },
+  { q: 'Are the products true to size?', a: 'Most of our pieces run true to standard UK sizing. Where there are exceptions, we note it on the product page. When in doubt, use the Size Advisor or reach out to us before ordering.' },
+];
+
+const list = document.getElementById('faq-list');
+faqs.forEach((faq, i) => {
+  const item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML = `
+    <div class="faq-question" onclick="toggleFaq(${i})">
+      <span>${faq.q}</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-answer"><p>${faq.a}</p></div>`;
+  list.appendChild(item);
+});
+
+function toggleFaq(i) {
+  const items = document.querySelectorAll('.faq-item');
+  const item = items[i];
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('active');
+  items.forEach(it => { it.classList.remove('active'); it.querySelector('.faq-answer').classList.remove('open'); });
+  if (!isOpen) { item.classList.add('active'); answer.classList.add('open'); }
+}
+</script>
+</body>
+</html>

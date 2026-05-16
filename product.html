@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — She'sCLOTHED.NG</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .product-page { padding: calc(var(--nav-h) + 2rem) clamp(1.5rem,5vw,4rem) 5rem; max-width: 1200px; margin: 0 auto; }
+    .breadcrumb { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 2.5rem; }
+    .breadcrumb a { color: var(--muted); } .breadcrumb a:hover { color: var(--terracotta); }
+    .product-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
+    .product-images { position: sticky; top: calc(var(--nav-h) + 1rem); }
+    .main-image { aspect-ratio: 3/4; background: var(--blush); border-radius: var(--radius); margin-bottom: 1rem; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--dusty-rose); font-family: var(--font-display); font-size: 1.2rem; }
+    .thumb-row { display: flex; gap: 8px; }
+    .thumb { width: 72px; height: 90px; background: var(--champagne); border-radius: var(--radius); cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+    .thumb.active { border-color: var(--terracotta); }
+    .product-info { }
+    .product-category { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .product-name { font-size: clamp(1.8rem,3vw,2.8rem); color: var(--deep-brown); margin-bottom: 0.5rem; }
+    .product-price { font-family: var(--font-mono); font-size: 1.3rem; color: var(--terracotta); margin-bottom: 1.5rem; }
+    .product-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .size-section { margin-bottom: 1.8rem; }
+    .size-label { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+    .size-advisor-btn { font-size: 11px; color: var(--terracotta); cursor: pointer; text-decoration: underline; background: none; border: none; font-family: var(--font-body); }
+    .size-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-btn { width: 44px; height: 44px; border: 1px solid var(--border); background: white; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.2s; border-radius: var(--radius); }
+    .size-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .size-btn.selected { background: var(--deep-brown); color: var(--cream); border-color: var(--deep-brown); }
+    .size-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .product-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+    .btn-wa { background: #25D366; color: white; border: none; }
+    .btn-wa:hover { background: #1da851; }
+    .product-meta { border-top: 1px solid var(--border-soft); padding-top: 1.5rem; }
+    .meta-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 12px; border-bottom: 1px solid var(--border-soft); }
+    .meta-row span:first-child { color: var(--muted); letter-spacing: 0.05em; }
+    .meta-row span:last-child { font-weight: 500; color: var(--charcoal); }
+
+    /* Size Advisor Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(59,34,25,0.5); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--cream); max-width: 480px; width: 100%; padding: 2.5rem; border-radius: var(--radius-lg); position: relative; }
+    .modal-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .modal h3 { color: var(--deep-brown); margin-bottom: 0.5rem; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 1.8rem; }
+    .measure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .measure-field label { display: block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .measure-field input { width: 100%; border: 1px solid var(--border); padding: 10px 12px; font-family: var(--font-body); font-size: 14px; border-radius: var(--radius); background: white; }
+    .size-result { background: var(--blush); border-radius: var(--radius); padding: 1.2rem; text-align: center; display: none; }
+    .size-result strong { font-family: var(--font-display); font-size: 2rem; color: var(--terracotta); display: block; }
+    .size-result p { margin: 0; font-size: 12px; }
+
+    @media (max-width: 768px) {
+      .product-layout { grid-template-columns: 1fr; }
+      .product-images { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="notif-bar">✦ New collection dropping soon — <a href="new-arrivals.html">Join the waitlist</a> ✦</div>
+
+<nav class="site-nav scrolled">
+  <a href="index.html" class="nav-logo">She's<span>CLOTHED</span>.NG</a>
+  <ul class="nav-links">
+    <li><a href="catalog.html">Shop</a></li>
+    <li><a href="new-arrivals.html">New Arrivals</a></li>
+    <li><a href="custom.html">Custom Orders</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button onclick="window.location.href='wishlist.html'">♡ Wishlist</button>
+    <button onclick="window.location.href='cart.html'">Bag <span class="cart-count">0</span></button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="product-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="catalog.html">Shop</a> &nbsp;/&nbsp; <span id="bread-name">Loading...</span>
+  </nav>
+
+  <div class="product-layout">
+    <!-- Images -->
+    <div class="product-images">
+      <div class="main-image" id="main-image">Loading...</div>
+      <div class="thumb-row">
+        <div class="thumb active"></div>
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <p class="product-category" id="product-category"></p>
+      <h1 class="product-name" id="product-name"></h1>
+      <p class="product-price" id="product-price"></p>
+      <p class="product-desc" id="product-desc"></p>
+
+      <!-- Size Selector -->
+      <div class="size-section">
+        <div class="size-label">
+          <span>Select Size</span>
+          <button class="size-advisor-btn" onclick="openSizeAdvisor()">Find My Size</button>
+        </div>
+        <div class="size-grid" id="size-grid"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="product-actions">
+        <button class="btn btn-primary" id="add-to-cart-btn" onclick="handleAddToCart()">Add to Bag</button>
+        <button class="btn btn-wa" id="wa-order-btn">💬 Order via WhatsApp</button>
+        <button class="btn btn-outline" id="wishlist-btn" onclick="handleWishlist()">♡ Save to Wishlist</button>
+      </div>
+
+      <div class="product-meta">
+        <div class="meta-row"><span>Category</span><span id="meta-cat">—</span></div>
+        <div class="meta-row"><span>Available Sizes</span><span>6 – 20+ & Custom</span></div>
+        <div class="meta-row"><span>Delivery</span><span>3–7 Business Days</span></div>
+        <div class="meta-row"><span>Returns</span><span>30 Days</span></div>
+        <div class="meta-row"><span>SKU</span><span id="meta-sku">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Size Advisor Modal -->
+<div class="modal-overlay" id="size-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Size Advisor">
+    <button class="modal-close" onclick="closeSizeAdvisor()" aria-label="Close">×</button>
+    <h3>Find Your Size</h3>
+    <p>Enter your measurements in centimetres for a personalised size recommendation.</p>
+    <div class="measure-grid">
+      <div class="measure-field"><label>Bust (cm)</label><input type="number" id="m-bust" placeholder="e.g. 90"></div>
+      <div class="measure-field"><label>Waist (cm)</label><input type="number" id="m-waist" placeholder="e.g. 74"></div>
+      <div class="measure-field"><label>Hips (cm)</label><input type="number" id="m-hips" placeholder="e.g. 98"></div>
+      <div class="measure-field"><label>Height (cm)</label><input type="number" id="m-height" placeholder="e.g. 165"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calculateSize()" style="width:100%;justify-content:center;">Get My Size →</button>
+    <div class="size-result" id="size-result">
+      <strong id="recommended-size"></strong>
+      <p id="size-note"></p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" style="margin-top:4rem;">
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>She's<span style="color:var(--gold)">CLOTHED</span>.NG</h3><p>Your slay, our priority.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="catalog.html">All Collections</a></li><li><a href="custom.html">Custom Orders</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="delivery.html">Delivery & Returns</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 She'sCLOTHED.NG</span></div>
+</footer>
+
+<a href="https://wa.me/234XXXXXXXXXX" target="_blank" class="wa-float" aria-label="WhatsApp">💬</a>
+
+<script src="js/store.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id') || 'SC001';
+const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+let selectedSize = null;
+
+// Populate page
+document.getElementById('bread-name').textContent = product.name;
+document.getElementById('product-category').textContent = product.category;
+document.getElementById('product-name').textContent = product.name;
+document.getElementById('product-price').textContent = formatPrice(product.price);
+document.getElementById('product-desc').textContent = product.desc;
+document.getElementById('meta-cat').textContent = product.category;
+document.getElementById('meta-sku').textContent = product.id;
+document.getElementById('main-image').textContent = product.name;
+document.title = `${product.name} — She'sCLOTHED.NG`;
+
+// Sizes
+const sizeGrid = document.getElementById('size-grid');
+product.sizes.forEach(s => {
+  const btn = document.createElement('button');
+  btn.className = 'size-btn';
+  btn.textContent = s;
+  btn.addEventListener('click', () => {
+    sizeGrid.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSize = s;
+  });
+  sizeGrid.appendChild(btn);
+});
+
+// WhatsApp order
+document.getElementById('wa-order-btn').addEventListener('click', () => {
+  const size = selectedSize || 'Not selected';
+  const msg = encodeURIComponent(`Hello She'sCLOTHED.NG! 👋\n\nI'd like to order:\n*${product.name}*\nSize: ${size}\nPrice: ${formatPrice(product.price)}\n\nPlease let me know how to proceed!`);
+  window.open(`https://wa.me/234XXXXXXXXXX?text=${msg}`, '_blank');
+});
+
+// Wishlist
+const wishBtn = document.getElementById('wishlist-btn');
+function updateWishBtn() {
+  const wishlisted = isWishlisted(product.id);
+  wishBtn.textContent = wishlisted ? '♥ Saved to Wishlist' : '♡ Save to Wishlist';
+  wishBtn.style.color = wishlisted ? 'var(--terracotta)' : '';
+  wishBtn.style.borderColor = wishlisted ? 'var(--terracotta)' : '';
+}
+function handleWishlist() { toggleWishlist(product.id); updateWishBtn(); }
+updateWishBtn();
+
+function handleAddToCart() {
+  if (!selectedSize) { showToast('Please select a size first'); return; }
+  addToCart(product.id, selectedSize);
+}
+
+// Size Advisor
+function openSizeAdvisor() { document.getElementById('size-modal').classList.add('open'); }
+function closeSizeAdvisor() { document.getElementById('size-modal').classList.remove('open'); document.getElementById('size-result').style.display = 'none'; }
+
+function calculateSize() {
+  const bust = parseFloat(document.getElementById('m-bust').value);
+  const waist = parseFloat(document.getElementById('m-waist').value);
+  const hips = parseFloat(document.getElementById('m-hips').value);
+  if (!bust || !waist || !hips) { showToast('Please enter bust, waist and hips'); return; }
+
+  const chart = [
+    { size: '6',  bustMin:79, bustMax:82,  waistMin:61, waistMax:64 },
+    { size: '8',  bustMin:83, bustMax:86,  waistMin:65, waistMax:68 },
+    { size: '10', bustMin:87, bustMax:91,  waistMin:69, waistMax:73 },
+    { size: '12', bustMin:92, bustMax:96,  waistMin:74, waistMax:78 },
+    { size: '14', bustMin:97, bustMax:101, waistMin:79, waistMax:83 },
+    { size: '16', bustMin:102,bustMax:107, waistMin:84, waistMax:89 },
+    { size: '18', bustMin:108,bustMax:113, waistMin:90, waistMax:95 },
+    { size: '20+',bustMin:114,bustMax:999, waistMin:96, waistMax:999 },
+  ];
+
+  const match = chart.find(s => bust >= s.bustMin && bust <= s.bustMax && waist >= s.waistMin && waist <= s.waistMax);
+  const recommended = match ? match.size : (bust > 113 ? '20+' : 'Custom');
+
+  document.getElementById('recommended-size').textContent = 'Size ' + recommended;
+  document.getElementById('size-note').textContent = recommended === 'Custom'
+    ? 'Your measurements suggest a custom order would give the best fit. WhatsApp us!'
+    : 'This item runs true to size. Select this in the size picker below.';
+  document.getElementById('size-result').style.display = 'block';
+
+  // Auto-select recommended size
+  sizeGrid.querySelectorAll('.size-btn').forEach(btn => {
+    if (btn.textContent === recommended) { btn.classList.add('selected'); selectedSize = recommended; }
+    else btn.classList.remove('selected');
+  });
+}
+
+// Close modal on overlay click
+document.getElementById('size-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeSizeAdvisor();
+});
+</script>
+</body>
+</html>
